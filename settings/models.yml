@@ -1,0 +1,84 @@
+# Model settings (selected with the grid search in notebook 2), by cohort and outcome
+# (A and B are the two definitions of the event).
+
+cv_folds: 10
+times: {start: 12, step: 12}       # evaluation time grid in months (yearly, up to the end of follow-up)
+calibration_times: [60, 120, 168]  # 5, 10 and 14 years
+interval_months: 12                # length of the discrete-time intervals
+
+continuous:
+  cohort1:
+    A:
+      GradientBoostingSurvivalAnalysis: {random_state: 0, max_depth: 3, n_estimators: 100, learning_rate: 0.01, max_features: 0.1, loss: coxph}
+      RandomSurvivalForest: {random_state: 0, max_depth: 3, n_estimators: 500, max_features: 0.25, min_samples_leaf: 50}
+      ExtraSurvivalTrees: {random_state: 0, max_depth: 4, n_estimators: 100, max_features: 0.25, min_samples_leaf: 75}
+      CoxnetSurvivalAnalysis: {n_alphas: 75, max_iter: 2000, l1_ratio: 0.8, fit_baseline_model: True}
+      CoxPHSurvivalAnalysis: {alpha: 1000, n_iter: 2000}
+      DeepSurv: {hidden_units: 32, batch_size: 1024, learning_rate: 0.007}
+    B:
+      GradientBoostingSurvivalAnalysis: {random_state: 0, max_depth: 5, n_estimators: 100, learning_rate: 0.02, max_features: 0.1, dropout_rate: 0.1, loss: coxph}
+      RandomSurvivalForest: {random_state: 0, max_depth: 4, n_estimators: 500, max_features: 0.25, min_samples_leaf: 50}
+      ExtraSurvivalTrees: {random_state: 0, max_depth: 4, n_estimators: 1500, max_features: 0.25, min_samples_leaf: 100}
+      CoxnetSurvivalAnalysis: {n_alphas: 75, max_iter: 2000, l1_ratio: 0.8, fit_baseline_model: True}
+      CoxPHSurvivalAnalysis: {alpha: 50, n_iter: 2000}
+      DeepSurv: {hidden_units: 48, batch_size: 512, learning_rate: 0.005}
+  cohort2:
+    A:
+      GradientBoostingSurvivalAnalysis: {random_state: 0, max_depth: 3, n_estimators: 1000, learning_rate: 0.2, max_features: 0.1, min_samples_leaf: 50, loss: coxph}
+      RandomSurvivalForest: {random_state: 0, max_depth: 4, n_estimators: 2000, max_features: 0.25, min_samples_leaf: 50}
+      ExtraSurvivalTrees: {random_state: 0, max_depth: 4, n_estimators: 1500, max_features: 0.25, min_samples_leaf: 40}
+      CoxnetSurvivalAnalysis: {n_alphas: 75, max_iter: 2000, l1_ratio: 0.5, fit_baseline_model: True}
+      CoxPHSurvivalAnalysis: {alpha: 10, n_iter: 2000}
+      DeepSurv: {hidden_units: 32, batch_size: 1024, learning_rate: 0.05}
+    B:
+      GradientBoostingSurvivalAnalysis: {random_state: 0, max_depth: 3, n_estimators: 500, learning_rate: 0.2, max_features: 1.0, min_samples_leaf: 50, loss: coxph}
+      RandomSurvivalForest: {random_state: 0, max_depth: 4, n_estimators: 100, max_features: 0.01, min_samples_leaf: 50}
+      ExtraSurvivalTrees: {random_state: 0, max_depth: 4, n_estimators: 1500, max_features: 0.25, min_samples_leaf: 100}
+      CoxnetSurvivalAnalysis: {n_alphas: 75, max_iter: 2000, l1_ratio: 0.5, fit_baseline_model: True}
+      CoxPHSurvivalAnalysis: {alpha: 10, n_iter: 2000}
+      DeepSurv: {hidden_units: 64, batch_size: 1024, learning_rate: 0.007}
+
+discrete:
+  cohort1:
+    A:
+      LogisticRegression: {random_state: 0, C: 0.1, solver: saga, max_iter: 1000}
+      GradientBoostingClassifier: {random_state: 0, learning_rate: 0.05, max_depth: 2, max_features: 0.5, min_samples_leaf: 5, n_estimators: 250}
+      RandomForestClassifier: {random_state: 0, max_depth: 6, max_features: 0.25, min_samples_split: 50, n_estimators: 1500}
+      ExtraTreesClassifier: {random_state: 0, max_depth: 6, n_estimators: 100, max_features: 0.25, min_samples_leaf: 40, bootstrap: True}
+      CatBoostClassifier: {random_state: 0, objective: CrossEntropy, eval_metric: AUC, n_estimators: 1500, learning_rate: 0.01, max_depth: 3, verbose: False}
+      LGBMClassifier: {random_state: 0, n_estimators: 1500, learning_rate: 0.01, max_depth: 2, objective: binary, verbose: -1}
+      MLPClassifier: {random_state: 0, hidden_layer_sizes: 256, activation: logistic, max_iter: 2500, early_stopping: False, batch_size: 512, learning_rate: adaptive}
+    B:
+      LogisticRegression: {random_state: 0, C: 0.1, solver: saga, max_iter: 1000}
+      GradientBoostingClassifier: {random_state: 0, learning_rate: 0.05, max_depth: 2, max_features: 0.01, min_samples_leaf: 10, n_estimators: 1000}
+      RandomForestClassifier: {random_state: 0, max_depth: 5, max_features: 0.25, min_samples_split: 50, n_estimators: 1500}
+      ExtraTreesClassifier: {random_state: 0, max_depth: 6, n_estimators: 1500, min_samples_leaf: 40, max_features: 0.25, bootstrap: True}
+      CatBoostClassifier: {random_state: 0, objective: CrossEntropy, eval_metric: AUC, n_estimators: 1500, learning_rate: 0.01, max_depth: 3, verbose: False}
+      LGBMClassifier: {random_state: 0, n_estimators: 1000, learning_rate: 0.01, max_depth: 3, objective: binary, verbose: -1}
+      MLPClassifier: {random_state: 0, hidden_layer_sizes: 64, activation: logistic, max_iter: 1500, batch_size: 512, learning_rate: adaptive}
+  cohort2:
+    A:
+      LogisticRegression: {random_state: 0, C: 0.1, solver: saga, max_iter: 1000}
+      GradientBoostingClassifier: {random_state: 0, learning_rate: 0.01, max_depth: 4, max_features: 0.5, min_samples_leaf: 10, n_estimators: 1500}
+      RandomForestClassifier: {random_state: 0, max_depth: 5, max_features: 0.25, min_samples_split: 50, n_estimators: 1500}
+      ExtraTreesClassifier: {random_state: 0, max_depth: 6, max_features: 0.25, n_estimators: 500, min_samples_leaf: 50, bootstrap: True}
+      CatBoostClassifier: {random_state: 0, objective: CrossEntropy, eval_metric: AUC, n_estimators: 500, learning_rate: 0.01, max_depth: 3, verbose: False}
+      LGBMClassifier: {random_state: 0, n_estimators: 1500, learning_rate: 0.01, max_depth: 2, objective: binary, verbose: -1}
+      MLPClassifier: {random_state: 0, hidden_layer_sizes: 128, activation: logistic, max_iter: 2500, batch_size: 512}
+    B:
+      LogisticRegression: {random_state: 0, C: 0.1, solver: saga, max_iter: 1000}
+      GradientBoostingClassifier: {random_state: 0, learning_rate: 0.01, max_depth: 4, max_features: 0.5, min_samples_leaf: 10, n_estimators: 1500}
+      RandomForestClassifier: {random_state: 0, max_depth: 3, max_features: 0.25, min_samples_split: 50, n_estimators: 500}
+      ExtraTreesClassifier: {random_state: 0, max_depth: 4, n_estimators: 500, min_samples_leaf: 40, max_features: 0.25, bootstrap: True}
+      CatBoostClassifier: {random_state: 0, objective: CrossEntropy, eval_metric: AUC, n_estimators: 500, learning_rate: 0.01, max_depth: 3, verbose: False}
+      LGBMClassifier: {random_state: 0, n_estimators: 1500, learning_rate: 0.005, max_depth: 2, objective: binary, verbose: -1}
+      MLPClassifier: {random_state: 0, hidden_layer_sizes: 256, activation: logistic, max_iter: 2500, batch_size: 512, learning_rate: adaptive}
+
+# DeepSurv defaults (BatchNorm -> Linear -> ReLU -> BatchNorm -> Dropout -> Linear(1), SGD with
+# momentum 0.9, early stopping on 10% of the training data); per-model values above override them.
+DeepSurv: {hidden_units: 64, dropout: 0.1, batch_size: 1024, learning_rate: 0.007, epochs: 100, patience: 50, seed: 0}
+
+# Models explained in notebook 5 (best-performing model of each cohort).
+explained_model:
+  continuous: {cohort1: CoxPHSurvivalAnalysis, cohort2: CoxPHSurvivalAnalysis}
+  discrete: {cohort1: CatBoostClassifier, cohort2: MLPClassifier}

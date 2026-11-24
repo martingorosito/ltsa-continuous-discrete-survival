@@ -1,0 +1,8 @@
+# The 27 predictors of cohort 2.
+# Numerical and ordinal predictors are scaled to [0, 1], binary predictors are used as they are
+# and categorical predictors are one-hot encoded (first level dropped).
+Numerical: [NumVar_1, NumVar_2, NumVar_3, NumVar_4, NumVar_5]
+Boolean: [BinVar_1, BinVar_2, BinVar_3, BinVar_4, BinVar_5]
+Ordinal: [OrdVar_1, OrdVar_2, OrdVar_3, OrdVar_4, OrdVar_5, OrdVar_6, OrdVar_7, OrdVar_8,
+          OrdVar_9, OrdVar_10, OrdVar_11, OrdVar_12, OrdVar_13, OrdVar_14, OrdVar_16, OrdVar_17]
+Categorical: [CatVar_1]   # exposure group C1-C4

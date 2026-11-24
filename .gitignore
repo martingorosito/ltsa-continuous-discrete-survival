@@ -1,0 +1,17 @@
+# Data are never committed (toy data are generated locally with src/generate_toy_data.py)
+data/*
+!data/README.md
+
+# Outputs produced by the notebooks
+results/*
+!results/README.md
+figures/*
+!figures/README.md
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+catboost_info/
+.venv/
+venv/

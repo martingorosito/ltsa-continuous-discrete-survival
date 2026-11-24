@@ -1,0 +1,19 @@
+# Hyperparameter grids (example grids that include the values in settings/models.yml).
+# Combinations are evaluated with stratified 5-fold cross-validation on 80% of the data and the
+# best one is checked on the remaining 20%.
+
+continuous:
+  GradientBoostingSurvivalAnalysis: {random_state: [0], loss: [coxph], max_depth: [2, 3], learning_rate: [0.01, 0.1], n_estimators: [100, 500], max_features: [0.1, 0.5]}
+  RandomSurvivalForest: {random_state: [0], max_depth: [3, 4], n_estimators: [500], max_features: [0.25], min_samples_leaf: [50]}
+  ExtraSurvivalTrees: {random_state: [0], max_depth: [3, 4], n_estimators: [500], max_features: [0.25], min_samples_leaf: [40, 100]}
+  CoxnetSurvivalAnalysis: {n_alphas: [75], l1_ratio: [0.1, 0.5, 0.8], max_iter: [2000], fit_baseline_model: [True]}
+  CoxPHSurvivalAnalysis: {alpha: [2, 10, 50, 1000], n_iter: [2000]}
+
+discrete:
+  LogisticRegression: {random_state: [0], C: [0.01, 0.1, 1], solver: [saga], max_iter: [1000]}
+  GradientBoostingClassifier: {random_state: [0], learning_rate: [0.01, 0.05], max_depth: [2, 4], n_estimators: [250, 1000], max_features: [0.5]}
+  RandomForestClassifier: {random_state: [0], max_depth: [3, 6], max_features: [0.25], min_samples_split: [50], n_estimators: [500]}
+  ExtraTreesClassifier: {random_state: [0], max_depth: [4, 6], max_features: [0.25], min_samples_leaf: [40], n_estimators: [500], bootstrap: [True]}
+  CatBoostClassifier: {random_state: [0], n_estimators: [500, 1500], learning_rate: [0.01], max_depth: [3], verbose: [False]}
+  LGBMClassifier: {random_state: [0], n_estimators: [1000, 1500], learning_rate: [0.005, 0.01], max_depth: [2, 3], verbose: [-1]}
+  MLPClassifier: {random_state: [0], hidden_layer_sizes: [64, 128, 256], activation: [logistic], max_iter: [1500], batch_size: [512]}

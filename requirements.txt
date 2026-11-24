@@ -1,0 +1,16 @@
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.2,<1.6
+scikit-survival>=0.22
+lifelines>=0.27
+torch>=2.0
+torchtuples>=0.2
+pycox>=0.3
+survshap>=0.4
+matplotlib>=3.7
+pyyaml
+jupyter
+catboost>=1.2
+lightgbm>=4.0
+shap>=0.44
