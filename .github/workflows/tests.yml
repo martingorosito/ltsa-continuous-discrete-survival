@@ -1,0 +1,30 @@
+name: tests
+
+# Smoke test: runs the whole pipeline on the synthetic toy data with reduced settings,
+# to check that the code still runs with current library versions. It does not
+# reproduce the paper's results.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 1 * *"   # monthly, to catch breaking changes in dependencies
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt pyyaml nbconvert ipykernel
+      - name: Generate toy data
+        run: python src/generate_toy_data.py --n 2000
+      - name: Run notebooks
+        run: python .github/ci/smoke_test.py --set N_BOOTSTRAP=10 N_EXPLAIN=5 N_SHAP_ROWS=50 N_SPLITS=2

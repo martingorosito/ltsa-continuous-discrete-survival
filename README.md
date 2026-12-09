@@ -1,6 +1,6 @@
 # Long-term sickness absence during emerging adulthood: continuous- and discrete-time survival models
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25020315.svg)](https://doi.org/10.5281/zenodo.25020315)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25020315.svg)](https://doi.org/10.5281/zenodo.25020315) [![tests](https://github.com/martingorosito/ltsa-continuous-discrete-survival/actions/workflows/tests.yml/badge.svg)](https://github.com/martingorosito/ltsa-continuous-discrete-survival/actions/workflows/tests.yml)
 
 Code accompanying the paper:
 

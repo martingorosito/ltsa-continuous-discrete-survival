@@ -1,5 +1,5 @@
-numpy>=1.24
-pandas>=2.0
+numpy>=1.24,<2.4    # scikit-survival 0.23 uses np.trapz, removed in NumPy 2.4
+pandas>=2.0,<3      # scikit-learn <1.6 does not support the pandas 3 string dtype
 scipy>=1.10
 scikit-learn>=1.2,<1.6
 scikit-survival>=0.22
