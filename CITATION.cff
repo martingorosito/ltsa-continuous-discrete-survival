@@ -6,6 +6,7 @@ authors:
   - family-names: "Gorosito"
     given-names: "Martin A."
     orcid: "https://orcid.org/0009-0000-1613-7253"
+doi: "10.5281/zenodo.25020315"
 repository-code: "https://github.com/martingorosito/ltsa-continuous-discrete-survival"
 license: MIT
 preferred-citation:

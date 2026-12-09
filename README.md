@@ -1,5 +1,7 @@
 # Long-term sickness absence during emerging adulthood: continuous- and discrete-time survival models
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25020315.svg)](https://doi.org/10.5281/zenodo.25020315)
+
 Code accompanying the paper:
 
 > Gorosito, M. A., Yazidi, A., Hermansen, Å., Berg, B., Øiestad, B. E., Grotle, M., Richardsen, K. R.,
@@ -99,3 +101,6 @@ MIT (see `LICENSE`).
 ## Citation
 
 If you use this code, please cite the paper above.
+
+
+The code itself is archived on Zenodo: [10.5281/zenodo.25020315](https://doi.org/10.5281/zenodo.25020315) (all versions).
