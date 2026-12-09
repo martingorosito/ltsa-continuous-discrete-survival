@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Code for: Exploring risk factors for long-term sickness absence during emerging adulthood: Continuous and discrete time models using Young-HUNT data on psychological distress and chronic pain"
+type: software
+authors:
+  - family-names: "Gorosito"
+    given-names: "Martin A."
+    orcid: "https://orcid.org/0009-0000-1613-7253"
+repository-code: "https://github.com/martingorosito/ltsa-continuous-discrete-survival"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Exploring risk factors for long-term sickness absence during emerging adulthood: Continuous and discrete time models using Young-HUNT data on psychological distress and chronic pain"
+  authors:
+    - family-names: "Gorosito"
+      given-names: "Martin A."
+      orcid: "https://orcid.org/0009-0000-1613-7253"
+    - family-names: "Yazidi"
+      given-names: "Anis"
+    - family-names: "Hermansen"
+      given-names: "Åsmund"
+    - family-names: "Berg"
+      given-names: "Bjørnar"
+    - family-names: "Øiestad"
+      given-names: "Britt Elin"
+    - family-names: "Grotle"
+      given-names: "Margreth"
+    - family-names: "Richardsen"
+      given-names: "Kåre Rønn"
+    - family-names: "Haugerud"
+      given-names: "Hårek"
+  journal: "International Journal of Medical Informatics"
+  volume: 219
+  start: "106551"
+  year: 2026
+  doi: "10.1016/j.ijmedinf.2026.106551"
